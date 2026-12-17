@@ -1,12 +1,12 @@
 {
     "name": "zoho-turnstile",
-    "version": "1.0.1",
+    "version": "1.0.3",
     "description": "Drop-in Cloudflare Turnstile spam protection for Zoho Form HTML exports",
     "main": "zoho-turnstile.js",
     "files": [
         "zoho-turnstile.js",
         "worker.js",
-        "README.md",
+        "readme.md",
         "LICENSE"
     ],
     "keywords": [
@@ -22,10 +22,10 @@
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/TChord22/zoho-turnstile.git"
+        "url": "https://github.com/bakedmellow/zoho-turnstile.git"
     },
     "bugs": {
-        "url": "https://github.com/TChord22/zoho-turnstile/issues"
+        "url": "https://github.com/bakedmellow/zoho-turnstile/issues"
     },
-    "homepage": "https://github.com/TChord22/zoho-turnstile#readme"
+    "homepage": "https://github.com/bakedmellow/zoho-turnstile#readme"
 }
