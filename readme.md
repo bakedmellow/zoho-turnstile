@@ -124,7 +124,7 @@ See the [full documentation](https://dev.to/sillycoder/adding-cloudflare-turnsti
 
 ## Styling
 
-The library adds `.zt-status`, `.zt-status--success`, `.zt-status--error` and `#zt-error`. Override them in your own CSS. [`demo/`](demo/) shows a full restyle of a Zoho export (put your own form's submit URL in its `action`).
+The library adds `.zt-status`, `.zt-status--success`, `.zt-status--error` and `#zt-error`. Override them in your own CSS.
 
 ## Testing
 
