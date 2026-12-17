@@ -3,7 +3,7 @@
 Drop-in Cloudflare Turnstile spam protection for Zoho Form HTML exports.
 
 ```html
-<script src="https://unpkg.com/zoho-turnstile@1.0.3/zoho-turnstile.js"></script>
+<script src="https://unpkg.com/zoho-turnstile@1.1.0/zoho-turnstile.js"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     ZohoTurnstile.init({ siteKey: 'YOUR_SITE_KEY' });
@@ -15,7 +15,7 @@ Drop-in Cloudflare Turnstile spam protection for Zoho Form HTML exports.
 
 **CDN (recommended)**
 ```html
-<script src="https://unpkg.com/zoho-turnstile@1.0.3/zoho-turnstile.js"></script>
+<script src="https://unpkg.com/zoho-turnstile@1.1.0/zoho-turnstile.js"></script>
 ```
 
 **npm**
@@ -36,7 +36,7 @@ Add to your Zoho form export's `index.html`:
 <head>
   <link href="css/form.css" rel="stylesheet">
   <script src="js/validation.js"></script>
-  <script src="https://unpkg.com/zoho-turnstile@1.0.3/zoho-turnstile.js"></script>
+  <script src="https://unpkg.com/zoho-turnstile@1.1.0/zoho-turnstile.js"></script>
 </head>
 
 <!-- your Zoho form HTML -->
@@ -71,6 +71,13 @@ Add to your Zoho form export's `index.html`:
 | `onSuccess` | function | — | `null` | Fired when token is issued |
 | `onError` | function | — | `null` | Fired on Turnstile error (receives the error code) |
 | `onExpire` | function | — | `null` | Fired when token expires |
+| `showStatus` | boolean | — | `true` | Show a success or error box above the form when the page loads with `?zf_status=` |
+| `redirectBack` | boolean | — | `false` | Client-only mode: tell Zoho to send visitors back to this page with `?zf_status=success` (fills `zf_redirect_url` if empty) |
+| `successMessage` | string | — | `'Thank you. Your message has been sent.'` | Text of the success box |
+| `statusMessages` | object | — | see source | Error box text per `zf_error` code: `missing_token`, `token_invalid`, `submission_failed`, `invalid_request`, `server_misconfigured`, `unknown` |
+| `friendlyErrors` | boolean | — | `true` | Replace Zoho's "Invalid value" with clear field messages |
+| `requiredMessage` | string | — | `'{label} is required.'` | Message for an empty required field |
+| `invalidMessages` | object | — | see source | Message per Zoho field type (`c2` number, `c3` currency, `c4` date, `c5` email, `c6` URL, `c7` phone, `c9` month/year) |
 
 ## Methods
 
@@ -114,6 +121,10 @@ Worker variables (Settings → Variables and Secrets):
 > Zoho's own submit URL still accepts direct posts. A bot that already knows that URL can skip the Worker. Turnstile stops bots that use your page.
 
 See the [full documentation](https://dev.to/sillycoder/adding-cloudflare-turnstile-to-zoho-form-html-exports-2129) for step-by-step Worker setup.
+
+## Styling
+
+The library adds `.zt-status`, `.zt-status--success`, `.zt-status--error` and `#zt-error`. Override them in your own CSS. [`demo/`](demo/) shows a full restyle of a Zoho export (put your own form's submit URL in its `action`).
 
 ## Testing
 

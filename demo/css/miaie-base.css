@@ -1,0 +1,205 @@
+/* miaie-base.css: the MIAIE design system's base tokens for web apps.
+   Import it before any other stylesheet and style with the variables only.
+   Light is the default. Dark follows the system setting unless the page sets
+   data-theme="light" or data-theme="dark" on <html> (Light / Dark / System). */
+
+:root {
+  color-scheme: light;
+
+  /* Fonts. Load Source Sans 3 (400, 600, 700) and Quicksand (600, 700) first. */
+  --font-text: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-wordmark: "Quicksand", var(--font-text);
+
+  /* Colours that change between light and dark */
+  --ground: #ffffff;
+  --soft: #f3f3f8;
+  --card: #ffffff;
+  --ink: #131226;
+  --logo-ink: #131226;
+  --muted: #6a6a80;
+  --faint: #9c9cb2;
+  --line: #e4e4ee;
+  --line-strong: #8a8aa0;
+  --focus: #474ea1;
+  --go: #1b7d45;
+  --wait: #946214;
+  --error: #a3122a;
+  --chart-1: #257de0;
+  --chart-2: #f47230;
+  --chart-3: #00b894;
+  --chart-4: #f2a600;
+  --chart-5: #ee7fac;
+  --chart-6: #6a4ce2;
+
+  /* Colours that are the same in both themes */
+  --go-deep: #087840;
+  --go-bright: #1b7d45;
+  --stop-deep: #a3122a;
+  --stop-bright: #d63340;
+  --caution-deep: #db8c0d;
+  --caution-bright: #fdd638;
+  --press-go: #1f9d55;
+  --press-stop: #d63340;
+  --press-caution: #e9b824;
+  --on-fill: #ffffff;   /* label on a go or stop fill */
+  --on-caution: #131226; /* label on a caution fill: ink, never white */
+  --fn-marketing: #f15829;
+  --fn-sales: #8a3487;
+  --fn-operate: #474ea1;
+  --fn-move: #2ac0f1;
+  --fn-finance: #ef3d48;
+  --fn-people: #1f8a4c;
+
+  /* Gradients */
+  --gradient-spectrum: linear-gradient(90deg, #e5be37 0%, #f15829 20%, #ef3d48 40%, #8a3487 62%, #474ea1 82%, #2ac0f1 100%);
+  --gradient-go: linear-gradient(135deg, #087840, #1b7d45);
+  --gradient-stop: linear-gradient(135deg, #a3122a, #d63340);
+  --gradient-caution: linear-gradient(135deg, #db8c0d, #fdd638);
+
+  /* Text styles: size / line height / weight */
+  --text-greeting: 600 38px/1.1 var(--font-text);
+  --text-brief: 400 18px/1.45 var(--font-text);
+  --text-figure: 600 30px/1.1 var(--font-text);
+  --text-card-title: 600 19px/1.25 var(--font-text);
+  --text-body: 400 17px/1.45 var(--font-text);
+  --text-nav-label: 600 17px/1.45 var(--font-text);
+  --text-button: 600 16px/1 var(--font-text);
+  --text-context: 400 15px/1.45 var(--font-text);
+  --text-meta: 600 13px/1.35 var(--font-text);
+  --text-section-label: 700 14px/1.35 var(--font-text);
+  --text-field-label: 600 15px/1.35 var(--font-text);
+  --text-field-input: 400 16px/1.25 var(--font-text);
+  --text-field-help: 400 14px/1.35 var(--font-text);
+  --text-field-error: 600 14px/1.35 var(--font-text);
+  --tracking-greeting: -0.015em;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 18px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-12: 48px;
+
+  /* Corner radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+  --radius-bubble: 22px;
+  --radius-composer: 26px;
+
+  /* Sizes */
+  --nav-closed: 64px;
+  --nav-open: 212px;
+  --content-max: 1240px;
+  --sheet: 640px;
+  --sheet-wide: 820px;
+  --button-height: 40px;
+  --button-height-hero: 52px;
+  --button-height-row: 32px;
+  --button-padding-x: 22px;
+  --field-height: 40px; /* a minimum, so fields grow with the text size */
+  --icon: 20px;
+  --icon-row: 18px;
+  --icon-switch: 16px;
+  /* Breakpoints (media queries can't read variables, so use these numbers):
+     phone up to 760px, tablet up to 1100px, wide from 1240px. */
+
+  /* Motion */
+  --duration-quick: 150ms;
+  --duration-base: 250ms;
+  --duration-sheet: 350ms;
+  --duration-rise: 500ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark: the same names, dark values. Kept in two blocks because CSS can't share one. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: #0e0e10;
+    --soft: #1b1b20;
+    --card: #151518;
+    --ink: #f4f4f6;
+    --logo-ink: #ffffff;
+    --muted: #a0a0aa;
+    --faint: #6c6c78;
+    --line: #2a2a31;
+    --line-strong: #717180;
+    --focus: #2ac0f1;
+    --go: #5cc95a;
+    --wait: #e5be37;
+    --error: #ef3d48; /* stop-deep is too dark on near-black */
+    --chart-1: #338ced;
+    --chart-2: #e76624;
+    --chart-3: #00a888;
+    --chart-4: #d28e05;
+    --chart-5: #e24d8b;
+    --chart-6: #9887ef;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0e0e10;
+  --soft: #1b1b20;
+  --card: #151518;
+  --ink: #f4f4f6;
+  --logo-ink: #ffffff;
+  --muted: #a0a0aa;
+  --faint: #6c6c78;
+  --line: #2a2a31;
+  --line-strong: #717180;
+  --focus: #2ac0f1;
+  --go: #5cc95a;
+  --wait: #e5be37;
+  --error: #ef3d48;
+  --chart-1: #338ced;
+  --chart-2: #e76624;
+  --chart-3: #00a888;
+  --chart-4: #d28e05;
+  --chart-5: #e24d8b;
+  --chart-6: #9887ef;
+}
+
+/* Base elements */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { font: var(--text-greeting); letter-spacing: var(--tracking-greeting); margin: 0 0 var(--space-4); }
+h2 { font: var(--text-card-title); margin: 0 0 var(--space-3); }
+h3 { font: var(--text-section-label); margin: 0 0 var(--space-2); }
+p { margin: 0 0 var(--space-4); }
+small { font: var(--text-meta); color: var(--muted); }
+a { color: var(--focus); }
+hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-6) 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Text style classes, for elements that aren't headings */
+.t-greeting { font: var(--text-greeting); letter-spacing: var(--tracking-greeting); }
+.t-brief { font: var(--text-brief); }
+.t-figure { font: var(--text-figure); font-variant-numeric: tabular-nums; }
+.t-card-title { font: var(--text-card-title); }
+.t-body { font: var(--text-body); }
+.t-context { font: var(--text-context); color: var(--muted); }
+.t-meta { font: var(--text-meta); color: var(--muted); }
+.t-section-label { font: var(--text-section-label); }
+.t-wordmark { font-family: var(--font-wordmark); font-weight: 700; color: var(--logo-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-quick: 0ms; --duration-base: 0ms; --duration-sheet: 0ms; --duration-rise: 0ms; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIAIE Contact Form (zoho-turnstile test)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="css/miaie-base.css" rel="stylesheet">
+<link href="css/miaie-form.css" rel="stylesheet">
+<script src="js/validation.js"></script>
+<script src="../zoho-turnstile.js"></script>
+</head><body>
+<header class="demo-header"><span class="t-wordmark">miAie</span></header>
+<div class="demo-banner">Test page for the <code>fix/verify-mode-and-sync</code> branch. Uses Cloudflare's always-pass test key.</div><!-- Change or deletion of the name attributes in the input tag will lead to empty values on record submission-->
+<div class="zf-templateWidth"><form action='https://forms.zohopublic.com/YOUR_ORG/form/YOUR_FORM/formperma/YOUR_FORM_ID/htmlRecords/submit' name='form'
+method='POST'
+onSubmit='javascript:document.charset="UTF-8"; return zf_ValidateAndSubmit();'
+accept-charset='UTF-8' enctype='multipart/form-data' id='form'>
+<input type="hidden" name="zf_referrer_name" value=""><!-- To Track referrals , place the referrer name within the " " in the above hidden input field -->
+<input type="hidden" name="zf_redirect_url" value=""><!-- To redirect to a specific page after record submission , place the respective url within the " " in the above hidden input field -->
+<input type="hidden" name="zc_gad" value=""><!-- If GCLID is enabled in Zoho CRM Integration, click details of AdWords Ads will be pushed to Zoho CRM -->
+<div class="zf-templateWrapper"><ul class="zf-tempHeadBdr"><li class="zf-tempHeadContBdr"><h2 class="zf-frmTitle">
+Contact us
+</h2>
+<p class="zf-frmDesc">Tell us a bit about you and what you need. We reply within one working day.</p>
+<div class="zf-clearBoth"></div></li></ul>
+<div class="zf-subContWrap zf-topAlign"><ul>	
+<div class="zfgrid_Wrapper">
+<div class="zftwoColumn zfMultiColGrid">
+<div class="zfCol">
+<div class="zf-tempFrmWrapper  zf-large "><label class="zf-labelName">  
+First Name 
+<em class="zf-important"> *</em> 
+</label>
+<div class="zf-tempContDiv">
+<span> 
+<input type="text" name="SingleLine2" checktype="c1" value="" maxlength="255" fieldType=1 placeholder="" /> </span><p id="SingleLine2_error" class="zf-errorMessage" style="display: none;">Invalid value</p></div><div class="zf-clearBoth"></div></div>
+</div>
+<div class="zfCol">
+<div class="zf-tempFrmWrapper  zf-large "><label class="zf-labelName">  
+Last Name 
+<em class="zf-important"> *</em> 
+</label>
+<div class="zf-tempContDiv">
+<span> 
+<input type="text" name="SingleLine" checktype="c1" value="" maxlength="255" fieldType=1 placeholder="" /> </span><p id="SingleLine_error" class="zf-errorMessage" style="display: none;">Invalid value</p></div><div class="zf-clearBoth"></div></div>
+</div></div></div>
+<div class="zf-tempFrmWrapper  zf-large "><label class="zf-labelName">  
+Email Address 
+<em class="zf-important"> *</em> 
+</label>
+<div class="zf-tempContDiv">
+<span> 
+<input type="text" name="Email" checktype="c5" value="" maxlength="255" fieldType=9 placeholder="" /> </span><p id="Email_error" class="zf-errorMessage" style="display: none;">Invalid value</p></div><div class="zf-clearBoth"></div></div>
+<div  class="zf-tempFrmWrapper zf- zf-large "><label class="zf-labelName"> Contact Number
+</label>
+<div class="zf-tempContDiv zf-phonefld">
+<div
+class="zf-phwrapper zf-phNumber" 
+>
+<span> <input type="text" compname="PhoneNumber" name="PhoneNumber_countrycode" maxlength="20" checktype="c7" value="" phoneFormat="1" isCountryCodeEnabled=false fieldType="11" id="international_PhoneNumber_countrycode" valType="number" phoneFormatType="1" placeholder="" />
+<label>Number</label> </span>
+<div class="zf-clearBoth"></div></div><p id="PhoneNumber_error" class="zf-errorMessage" style="display:none;">Invalid value</p></div><div class="zf-clearBoth"></div></div>
+<div class="zf-tempFrmWrapper  zf-large "><label class="zf-labelName">  
+Company
+</label>
+<div class="zf-tempContDiv">
+<span> 
+<input type="text" name="SingleLine1" checktype="c1" value="" maxlength="255" fieldType=1 placeholder="" /> </span><p id="SingleLine1_error" class="zf-errorMessage" style="display: none;">Invalid value</p></div><div class="zf-clearBoth"></div></div>
+<div class="zf-tempFrmWrapper  zf-large "><label class="zf-labelName">  
+What would you like to talk about?
+</label>
+<div class="zf-tempContDiv">
+<span> 
+<textarea name="MultiLine" checktype="c1" maxlength="65535" placeholder=""></textarea> </span><p id="MultiLine_error" class="zf-errorMessage" style="display: none;">Invalid value</p></div><div class="zf-clearBoth"></div></div>
+</ul></div><ul><li class="zf-fmFooter"><button type="submit" class="zf-submitColor">Send message</button></li></ul></div></form></div><script type="text/javascript">var dateAndMonthRegexFormateArray = zf_SetDateAndMonthRegexBasedOnDateFormate('dd-MMM-yyyy');
+var zf_DateRegex = new RegExp(dateAndMonthRegexFormateArray[0]);
+var zf_MonthYearRegex = new RegExp(dateAndMonthRegexFormateArray[1]);
+var zf_MandArray = [ "SingleLine2", "SingleLine", "Email"]; 
+var zf_FieldArray = [ "SingleLine2", "SingleLine", "Email", "PhoneNumber_countrycode", "SingleLine1", "MultiLine"]; 
+var isSalesIQIntegrationEnabled = false;
+var salesIQFieldsArray = [];</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  ZohoTurnstile.init({
+    siteKey: '1x00000000000000000000AA', // Cloudflare test key: always passes
+    theme: 'auto',
+    redirectBack: true                    // come back to this page with a success message
+  });
+});
+</script>
+</body></html>
